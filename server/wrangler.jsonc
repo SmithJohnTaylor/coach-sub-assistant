@@ -9,5 +9,11 @@
   "migrations": [{ "tag": "v1", "new_sqlite_classes": ["ShareRoom"] }],
   // Requires subassistant.soccer's DNS to be on Cloudflare. See server/README.md.
   "routes": [{ "pattern": "live.subassistant.soccer", "custom_domain": true }],
-  "observability": { "enabled": true }
+  // Logs and traces are off: Cloudflare bills ingestion from 2026-12-01 and we don't use them.
+  // `wrangler tail` still works for live debugging; it doesn't store anything.
+  "observability": {
+    "enabled": false,
+    "logs": { "enabled": false },
+    "traces": { "enabled": false }
+  }
 }
